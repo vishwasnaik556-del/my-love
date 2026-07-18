@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something Magical for You</title>
+    <style>
+        :root {
+            --bg-color: #0b0914;
+            --card-bg: #131124;
+            --primary-pink: #d946ef;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            background-image: radial-gradient(rgba(217, 70, 239, 0.1) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Mobile Container Layout */
+        .phone-frame {
+            width: 100%;
+            max-width: 400px;
+            height: 90vh;
+            max-height: 800px;
+            background-color: var(--card-bg);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(217, 70, 239, 0.15);
+            border: 4px solid #1e1b4b;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen {
+            flex: 1;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+            animation: fadeIn 0.5s ease forward;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography & Components */
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .accent-title {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: var(--primary-pink);
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #a855f7, var(--primary-pink));
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(217, 70, 239, 0.4);
+            transition: transform 0.2s, cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Step Specific Styles */
+        /* 1. Countdown */
+        .countdown-container {
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 20px 0;
+            color: var(--primary-pink);
+            text-shadow: 0 0 10px rgba(217, 70, 239, 0.5);
+        }
+
+        /* 2. Balloon Game */
+        .balloon-area {
+            display: flex;
+            gap: 20px;
+            margin: 40px 0;
+            justify-content: center;
+            height: 150px;
+        }
+        .balloon {
+            width: 50px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            cursor: pointer;
+            position: relative;
+            animation: float 2s ease-in-out infinite alternate;
+        }
+        .balloon:nth-child(2) { animation-delay: 0.5s; background-color: #4ade80; }
+        .balloon:nth-child(1) { background-color: #fbbf24; }
+        .balloon:nth-child(3) { animation-delay: 1s; background-color: #60a5fa; }
+        
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -8px; left: 22px;
+            width: 6px; height: 8px;
+            background-color: inherit;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+        }
+
+        @keyframes float {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-15px); }
+        }
+
+        .balloon.popped {
+            animation: pop 0.2s ease out forwards;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* 3. Cake Interaction */
+        .cake-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 30px 0;
+        }
+        .cake {
+            width: 140px;
+            height: 90px;
+            background: #f43f5e;
+            border-radius: 20px 20px 10px 10px;
+            position: absolute;
+            bottom: 20px; left: 30px;
+            box-shadow: inset 0 10px 0 #fff, 0 8px 0 #be123c;
+        }
+        .candle {
+            width: 8px; height: 40px;
+            background: linear-gradient(#38bdf8, #fff);
+            position: absolute;
+            top: 50px; left: 96px;
+            border-radius: 4px;
+        }
+        .flame {
+            width: 12px; height: 18px;
+            background: #f97316;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -14px; left: -2px;
+            box-shadow: 0 0 10px #f97316;
+            animation: flicker 0.5s infinite alternate;
+        }
+        @keyframes flicker {
+            from { transform: scale(1); } to { transform: scale(1.1) rotate(3deg); }
+        }
+        
+        /* 4. Letter Envelope */
+        .envelope-wrapper {
+            cursor: pointer;
+            margin: 40px 0;
+            position: relative;
+        }
+        .envelope {
+            width: 150px; height: 100px;
+            background-color: #fef08a;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .envelope::before {
+            content: ""; position: absolute;
+            top: 0; left: 0;
+            border-left: 75px solid transparent;
+            border-right: 75px solid transparent;
+            border-top: 55px solid #fde047;
+            transform-origin: top;
+            transition: transform 0.4s;
+        }
+        .envelope.open::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Letter Presentation */
+        .letter-card {
+            background-color: #fff;
+            color: #1e1b4b;
+            padding: 30px 20px;
+            border-radius: 16px;
+            width: 100%;
+            text-align: left;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-frame">
+        
+        <!-- SCREEN 1: Countdown -->
+        <div class="screen active" id="scr-countdown">
+            <span style="color:var(--text-muted); font-size: 0.8rem; letter-spacing: 2px;">CRAFTED WITH LOVE FOR</span>
+            <h1 class="accent-title" style="font-size: 2.5rem;">Bhuvi</h1>
+            <p>The magic begins in...</p>
+            <div class="countdown-container" id="timer">00:00:05</div>
+            <button class="btn" id="btn-skip" style="opacity: 0.6; font-size: 0.8rem; padding: 8px 20px;">Can't wait? Peek now</button>
+        </div>
+
+        <!-- SCREEN 2: The Bond -->
+        <div class="screen" id="scr-bond">
+            <div style="font-size: 3rem; margin-bottom: 20px;">🐰🐰</div>
+            <p style="color: white; font-size: 1.3rem;">"Our bond in three words —<br><strong>Sweet Soul, Super Loyal & My Rock</strong>"</p>
+            <button class="btn" onclick="nextScreen('scr-bond', 'scr-vibe')">Next</button>
+        </div>
+
+        <!-- SCREEN 3: The Vibe -->
+        <div class="screen" id="scr-vibe">
+            <div style="font-size: 3rem; margin-bottom: 20px;">✨💜✨</div>
+            <p style="color: white; font-size: 1.3rem;">"The vibe between us?<br><strong>Sweet & Warm</strong>"</p>
+            <button class="btn" onclick="nextScreen('scr-vibe', 'scr-hbd')">Next</button>
+        </div>
+
+        <!-- SCREEN 4: Birthday Intro -->
+        <div class="screen" id="scr-hbd">
+            <h1 style="color: var(--primary-pink); margin-bottom: 20px;">Happy Birthday, Bhuvi! 🎉</h1>
+            <p>I made something special just for you...</p>
+            <button class="btn" onclick="nextScreen('scr-hbd', 'scr-game1')">Let's Go!</button>
+        </div>
+
+        <!-- SCREEN 5: Mini Game 1 (Balloons) -->
+        <div class="screen" id="scr-game1">
+            <h2>Pop the Balloons!🎈</h2>
+            <div class="balloon-area">
+                <div class="balloon" onclick="popBalloon(this)"></div>
+                <div class="balloon" onclick="popBalloon(this)"></div>
+                <div class="balloon" onclick="popBalloon(this)"></div>
+            </div>
+            <button class="btn" id="btn-game1" style="display:none;" onclick="nextScreen('scr-game1', 'scr-game2')">Continue</button>
+        </div>
+
+        <!-- SCREEN 6: Mini Game 2 (Cake & Candle) -->
+        <div class="screen" id="scr-game2">
+            <h2 id="cake-instruction">Make a Wish & Blow the Candle! 🎂</h2>
+            <div class="cake-container">
+                <div class="candle" id="candle"><div class="flame" id="flame"></div></div>
+                <div class="cake" id="cake"></div>
+            </div>
+            <button class="btn" id="btn-cake-action" onclick="handleCakeAction()">Blow Candle</button>
+        </div>
+
+        <!-- SCREEN 7: Envelope Message -->
+        <div class="screen" id="scr-envelope">
+            <h2>A Message From My Heart</h2>
+            <div class="envelope-wrapper" onclick="openLetter()">
+                <div class="envelope" id="envelope-element"></div>
+            </div>
+            <p style="font-size: 0.9rem;">Tap the envelope to open</p>
+        </div>
+
+        <!-- SCREEN 8: The Letter -->
+        <div class="screen" id="scr-letter" style="justify-content: flex-start; overflow-y: auto; padding-top: 40px;">
+            <div class="letter-card">
+                <h3>Dear Bhuvi,</h3><br>
+                <p style="color: #374151; font-size: 1rem; margin-bottom: 15px;">Happy Birthday to someone truly special! 🌸</p>
+                <p style="color: #374151; font-size: 1rem; margin-bottom: 15px;">You are a Sweet Soul, Super Loyal, My Rock, and I'm so grateful to have you in my life.</p>
+                <p style="color: #374151; font-size: 1rem; margin-bottom: 15px;">You bring so much warmth and sweetness into my life. Every moment with you is precious.</p>
+                <p style="color: #374151; font-size: 1rem; margin-bottom: 15px;">May this year bring you countless beautiful moments and wonderful memories.</p>
+                <br>
+                <p style="color: #374151; font-size: 1rem; text-align: right;">With love and best wishes,</p>
+                <p style="color: var(--primary-pink); font-size: 1.1rem; font-weight: bold; text-align: right;">Your Special Someone ❤️</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Screen Navigation Utility
+        function nextScreen(currentId, nextId) {
+            document.getElementById(currentId).classList.remove('active');
+            document.getElementById(nextId).classList.add('active');
+        }
+
+        // 1. Countdown Logic
+        let timeLeft = 5; // Set your initial countdown duration here (in seconds)
+        const timerElement = document.getElementById('timer');
+        
+        const countdownInterval = setInterval(() => {
+            timeLeft--;
+            if(timeLeft <= 0) {
+                clearInterval(countdownInterval);
+                nextScreen('scr-countdown', 'scr-bond');
+            } else {
+                timerElement.innerText = `00:00:0${timeLeft}`;
+            }
+        }, 1000);
+
+        document.getElementById('btn-skip').addEventListener('click', () => {
+            clearInterval(countdownInterval);
+            nextScreen('scr-countdown', 'scr-bond');
+        });
+
+        // 2. Balloon Pop Game Logic
+        let poppedCount = 0;
+        function popBalloon(element) {
+            element.style.transform = 'scale(0)';
+            element.style.transition = 'transform 0.2s ease';
+            poppedCount++;
+            if(poppedCount === 3) {
+                document.getElementById('btn-game1').style.display = 'inline-block';
+            }
+        }
+
+        // 3. Cake Interactions Logic
+        let cakeState = 'candle-lit'; 
+        function handleCakeAction() {
+            const flame = document.getElementById('flame');
+            const actionBtn = document.getElementById('btn-cake-action');
+            const instruction = document.getElementById('cake-instruction');
+            const cake = document.getElementById('cake');
+
+            if (cakeState === 'candle-lit') {
+                flame.style.display = 'none'; // Extinguishes candle
+                instruction.innerText = "Time to slice the cake! 🔪";
+                actionBtn.innerText = "Cut Cake";
+                cakeState = 'candle-blown';
+            } else if (cakeState === 'candle-blown') {
+                cake.style.background = 'linear-gradient(90deg, #f43f5e 45%, #131124 48%, #131124 52%, #f43f5e 55%)'; // Simulates slice visually
+                instruction.innerText = "Yum! Piece cut out successfully!";
+                actionBtn.innerText = "View Special Message";
+                cakeState = 'cake-cut';
+            } else if (cakeState === 'cake-cut') {
+                nextScreen('scr-game2', 'scr-envelope');
+            }
+        }
+
+        // 4. Letter Envelope Reveal Logic
+        function openLetter() {
+            document.getElementById('envelope-element').classList.add('open');
+            setTimeout(() => {
+                nextScreen('scr-envelope', 'scr-letter');
+            }, 600);
+        }
+    </script>
+</body>
+</html>

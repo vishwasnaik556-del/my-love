@@ -1,0 +1,327 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffd1ff);
+    overflow-x:hidden;
+    color:white;
+    text-align:center;
+}
+
+/* Loader */
+
+#loader{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#ff4d6d;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    z-index:9999;
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* Title */
+
+.title{
+    font-family:'Great Vibes',cursive;
+    font-size:70px;
+    color:#fff;
+    text-shadow:0 0 20px hotpink;
+}
+
+#girlName{
+    font-size:45px;
+    margin-top:10px;
+}
+
+.subtitle{
+    margin:20px;
+    max-width:650px;
+    font-size:18px;
+}
+
+/* Countdown */
+
+.countdown{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:30px;
+}
+
+.box{
+    width:120px;
+    height:120px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 0 20px rgba(255,255,255,.3);
+}
+
+.box h2{
+    font-size:40px;
+}
+
+.box span{
+    font-size:15px;
+}
+
+/* Love Message */
+
+.message-box{
+    margin-top:35px;
+    width:80%;
+    max-width:700px;
+    background:rgba(255,255,255,.18);
+    padding:20px;
+    border-radius:20px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 20px rgba(255,255,255,.2);
+}
+
+/* Buttons */
+
+button{
+    margin-top:30px;
+    border:none;
+    padding:15px 35px;
+    border-radius:50px;
+    background:#ff2d55;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px hotpink;
+}
+
+/* Letter */
+
+.letter{
+    padding:80px 20px;
+}
+
+.letter h1{
+    font-size:55px;
+    margin-bottom:30px;
+}
+
+#loveLetter{
+    max-width:700px;
+    margin:auto;
+    line-height:2;
+    font-size:20px;
+}
+
+/* Gallery */
+
+.gallery{
+    padding:80px 20px;
+}
+
+.gallery h1{
+    margin-bottom:30px;
+}
+
+.slider{
+    display:flex;
+    overflow-x:auto;
+    gap:20px;
+    scroll-behavior:smooth;
+}
+
+.slider img{
+    width:300px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(255,255,255,.3);
+}
+
+/* Floating Hearts */
+
+.heart{
+    position:fixed;
+    color:pink;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.title{
+font-size:52px;
+}
+
+.box{
+width:85px;
+height:85px;
+}
+
+.box h2{
+font-size:28px;
+}
+
+.subtitle{
+font-size:16px;
+}
+
+#loveLetter{
+font-size:17px;
+}
+
+.slider img{
+width:240px;
+}
+
+}
+/* Birthday Popup */
+
+#birthdayPopup{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.7);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99999;
+
+}
+
+.popup{
+
+background:white;
+color:#ff2d55;
+padding:30px;
+border-radius:20px;
+width:90%;
+max-width:420px;
+text-align:center;
+
+}
+
+.popup button{
+
+margin-top:20px;
+
+}
+
+/* Fireworks */
+
+#fireworks{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+
+}
+@media (max-width:768px){
+
+.hero{
+    padding:20px;
+}
+
+.title{
+    font-size:45px;
+}
+
+#girlName{
+    font-size:32px;
+}
+
+.subtitle{
+    font-size:15px;
+    padding:0 10px;
+}
+
+.countdown{
+    gap:10px;
+}
+
+.box{
+    width:75px;
+    height:75px;
+}
+
+.box h2{
+    font-size:24px;
+}
+
+.box span{
+    font-size:12px;
+}
+
+.message-box{
+    width:95%;
+    padding:15px;
+}
+
+button{
+    width:90%;
+    font-size:16px;
+}
+
+.slider img{
+    width:90%;
+    max-width:300px;
+}
+
+#loveLetter{
+    font-size:16px;
+    padding:10px;
+    line-height:1.8;
+}
+
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love ❤️</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+    <h1>Loading My Love ❤️</h1>
+</div>
+
+<!-- Floating Hearts -->
+<div id="hearts"></div>
+
+<!-- Main Container -->
+<section class="hero">
+
+    <h1 class="title">Happy Birthday</h1>
+
+    <h2 id="girlName">My Love ❤️</h2>
+
+    <p class="subtitle">
+        Every second brings me closer to celebrating
+        the most beautiful person in my life.
+    </p>
+
+    <!-- Countdown -->
+    <div class="countdown">
+
+        <div class="box">
+            <h2 id="days">00</h2>
+            <span>Days</span>
+        </div>
+
+        <div class="box">
+            <h2 id="hours">00</h2>
+            <span>Hours</span>
+        </div>
+
+        <div class="box">
+            <h2 id="minutes">00</h2>
+            <span>Minutes</span>
+        </div>
+
+        <div class="box">
+            <h2 id="seconds">00</h2>
+            <span>Seconds</span>
+        </div>
+
+    </div>
+
+    <!-- Daily Message -->
+    <div class="message-box">
+        <p id="dailyMessage">
+            Every heartbeat reminds me how lucky I am to have you.
+        </p>
+    </div>
+
+    <!-- Open Heart Button -->
+    <button id="heartBtn">
+        💖 Open My Heart
+    </button>
+
+</section>
+
+<!-- Love Letter Section -->
+<section class="letter">
+
+<h1>For You ❤️</h1>
+
+<p id="loveLetter">
+
+My dearest love,
+
+You are the most beautiful part of my life.
+
+Every smile of yours makes my day brighter.
+
+I promise to love you today,
+tomorrow and forever.
+
+Happy Birthday My Princess ❤️
+
+</p>
+
+</section>
+
+<!-- Photo Gallery -->
+<section class="gallery">
+
+<h1>Our Memories 📸</h1>
+
+<div class="slider">
+
+<img src="images/photo1.jpg">
+
+<img src="images/photo2.jpg">
+
+<img src="images/photo3.jpg">
+
+<img src="images/photo4.jpg">
+
+</div>
+
+</section>
+
+<!-- Music -->
+<audio id="music" loop>
+<source src="music/song.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn">
+🎵 Play Music
+</button>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+<!-- Birthday Surprise -->
+<div id="birthdayPopup" style="display:none;">
+    <div class="popup">
+        <h1>🎉 Happy Birthday My Love ❤️</h1>
+        <p>
+            You are the most beautiful blessing in my life.
+            I will love you forever. 💖
+        </p>
+
+        <button onclick="closePopup()">❤️ Close</button>
+    </div>
+</div>
+
+<canvas id="fireworks"></canvas>
+</body>
+</html>
